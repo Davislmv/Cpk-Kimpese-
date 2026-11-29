@@ -64,7 +64,7 @@ section h2{font-size:clamp(1.8rem,5vw,2.6rem);margin-bottom:.6rem}
 .contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1.5rem}
 .contact dt{font-weight:600}
 .contact dd{margin:.15rem 0 1rem;color:var(--muted)}
-footer{max-width:68rem;margin:0 auto;padding:1.8rem 1.1rem;color:var(--muted);font-size:.9rem}
+footer{max-width:68rem;margin:0 auto;padding:1.8rem 1.1rem 6rem;color:var(--muted);font-size:.9rem}
 /* Paramètres */
 #settings{position:fixed;top:calc(3.6rem + env(safe-area-inset-top,0px));right:.8rem;width:min(21rem,calc(100vw - 1.6rem));max-height:calc(100% - 5rem);overflow:auto;background:var(--surface);color:var(--ink);border:2px solid var(--ink);border-radius:.7rem;padding:1.1rem;z-index:20;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 #settings[hidden]{display:none}
@@ -80,6 +80,11 @@ footer{max-width:68rem;margin:0 auto;padding:1.8rem 1.1rem;color:var(--muted);fo
 .foot{display:flex;justify-content:space-between;gap:.5rem;margin-top:.8rem}
 .gallery{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}.gallery figure{margin:0;overflow:hidden;border-radius:.5rem;background:var(--line)}.gallery img{width:100%;height:100%;object-fit:cover;display:block}.g1{grid-row:span 2}
 [hidden]{display:none!important}
+.dock{position:fixed;left:50%;bottom:calc(.8rem + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;align-items:center;gap:.15rem;max-width:calc(100vw - 1rem);padding:.3rem;background:var(--surface);border:2px solid var(--ink);border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:15}
+.dock a,.dock button{font:600 .85rem var(--body);color:var(--ink);background:transparent;border:0;padding:.5rem .7rem;border-radius:999px;text-decoration:none;cursor:pointer;white-space:nowrap}
+.dock a:hover,.dock button:hover{background:var(--line)}
+.dock a[aria-current="true"]{background:var(--brand);color:var(--brand-ink)}
+.dock button{font-size:1.1rem;padding:.4rem .6rem}
 .search{width:100%;max-width:24rem;font:inherit;padding:.6rem .8rem;border:2px solid var(--ink);border-radius:.5rem;background:var(--surface);color:var(--ink);margin-bottom:1.5rem}
 .staff-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(13rem,1fr));gap:1rem;list-style:none;margin:0;padding:0}
 .person{border:2px solid var(--ink);border-radius:.6rem;overflow:hidden;background:var(--surface)}
@@ -90,7 +95,7 @@ footer{max-width:68rem;margin:0 auto;padding:1.8rem 1.1rem;color:var(--muted);fo
 .person .role{color:var(--muted);margin:.2rem 0 .6rem}
 .person .tel{font-weight:600}
 .person .tel.none{font-weight:400;color:var(--muted)}
-@media (max-width:720px){.hero{grid-template-columns:1fr}.seal{order:-1;width:9rem}.gallery{grid-template-columns:1fr}.g1{grid-row:auto}.bar{flex-wrap:wrap}nav{order:3;width:100%;overflow-x:auto;white-space:nowrap}html{scroll-padding-top:calc(6.5rem + env(safe-area-inset-top,0px))}.levels{grid-template-columns:1fr}.level{border-right:0;border-bottom:2px solid var(--ink)}.level:last-child{border-bottom:0}.tracks li{grid-template-columns:1fr}}
+@media (max-width:720px){.hero{grid-template-columns:1fr}.seal{order:-1;width:9rem}.gallery{grid-template-columns:1fr}.g1{grid-row:auto}nav{display:none}.levels{grid-template-columns:1fr}.level{border-right:0;border-bottom:2px solid var(--ink)}.level:last-child{border-bottom:0}.tracks li{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -167,7 +172,7 @@ footer{max-width:68rem;margin:0 auto;padding:1.8rem 1.1rem;color:var(--muted);fo
     <h2>Contact et inscriptions</h2>
     <p class="lead">Pour inscrire un enfant ou poser une question, rapprochez-vous du secrétariat de l’école.</p>
     <dl class="contact">
-      <div><dt>Adresse</dt><dd>Kimpese, territoire de Songololo, province du Kongo Central, République démocratique du Congo</dd></div>
+      <div><dt>Adresse</dt><dd>Avenue Mbemba, n° 3, quartier 4 Madiadia<br>Référence : CIVAK-ISTACHA<br>Kimpese, territoire de Songololo<br>Province du Kongo Central<br>République démocratique du Congo</dd></div>
       <div><dt>Téléphone</dt><dd><a href="tel:0891416062">0891416062</a></dd></div>
       <div><dt>E-mail</dt><dd><a href="mailto:romulusmatembe1@gmail.com">romulusmatembe1@gmail.com</a></dd></div>
       <div><dt>Horaires</dt><dd>De 7 h 15 à 13 h 00</dd></div>
@@ -183,6 +188,11 @@ footer{max-width:68rem;margin:0 auto;padding:1.8rem 1.1rem;color:var(--muted);fo
     <p class="lead" id="none" hidden>Aucun résultat.</p>
   </section>
 </main>
+<div class="dock" role="navigation" aria-label="Barre rapide">
+  <a href="#accueil">Accueil</a><a href="#filieres">Filières</a><a href="#personnel">Personnel</a><a href="#contact">Contact</a>
+  <button type="button" id="dtheme" aria-label="Passer du thème clair au thème sombre">◐</button>
+  <button type="button" id="dset" aria-label="Ouvrir Paramètre">⚙</button>
+</div>
 <footer>Notre-Dame du Perpétuel Secours, intercède pour notre jeunesse.<br>© <span id="y"></span> Collège Père Kusika. Tous droits réservés.</footer>
 
 <script>
@@ -241,10 +251,13 @@ var home=document.getElementById("accueil"),st=document.getElementById("personne
 function route(first){
   var h=location.hash.slice(1),isS=h==="personnel";
   home.hidden=isS;st.hidden=!isS;
+  document.querySelectorAll(".dock a").forEach(function(a){a.setAttribute("aria-current",String(a.hash==="#"+(h||"accueil")))});
   if(isS){window.scrollTo(0,0)}
   else if(h){var el=document.getElementById(h);if(el)el.scrollIntoView()}
   else if(!first){window.scrollTo(0,0)}
 }
+document.getElementById("dset").addEventListener("click",function(){o.click()});
+document.getElementById("dtheme").addEventListener("click",function(){var dark=S.theme==="dark"||(S.theme==="auto"&&window.matchMedia("(prefers-color-scheme: dark)").matches);S.theme=dark?"light":"dark";apply();save()});
 window.addEventListener("hashchange",function(){route(false)});
 route(true);
 apply();
